@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETIMSA — Portal Equipo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+
+    /* ─── TOKENS ETIMSA ──────────────────────────────────────── */
+    :root {
+      --dark-bg:      #131C26;
+      --blue-dark:    #0F4C75;
+      --blue-mid:     #1E5799;
+      --blue-accent:  #3A8FD4;
+      --blue-light:   #D6EAF8;
+      --gray-900:     #1C1F24;
+      --gray-500:     #6B7280;
+      --gray-300:     #D1D5DB;
+      --gray-100:     #F3F4F6;
+      --page-bg:      #F0F4F8;
+
+      /* Colores por sección */
+      --c-tickets:    #51B36E;
+      --c-compras:    #E84B3C;
+      --c-productos:  #F49C13;
+      --c-diseno:     #6C3483;
+      --c-clientes-op:#3D8ECD;
+      --c-clientes:   #3D8ECD;
+      --c-proveedores:#306C2E;
+      --c-herramental:#7A4B12;
+      --c-equipo:     #1C6799;
+    }
+
+    body {
+      font-family: 'Barlow Condensed', sans-serif;
+      background: var(--page-bg);
+      color: var(--gray-900);
+      min-height: 100vh;
+    }
+
+    /* ─── TOPBAR ─────────────────────────────────────────────── */
+    .topbar {
+      background: var(--dark-bg);
+      border-bottom: 2px solid var(--blue-dark);
+      height: 56px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .logo-img { height: 26px; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .topbar-label { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 1px; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--blue-dark); border: 1.5px solid var(--blue-accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--blue-accent); font-weight: 600; cursor: default;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────────────── */
+    .page { max-width: 900px; margin: 0 auto; padding: 24px 20px 48px; }
+
+    /* ─── PANEL GENERAL ──────────────────────────────────────── */
+    .panel-card {
+      background: #fff;
+      border: 0.5px solid var(--gray-300);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .panel-head {
+      background: var(--blue-dark);
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-head-title {
+      font-size: 13px; font-weight: 500; color: #fff;
+      letter-spacing: 1px; display: flex; align-items: center; gap: 8px;
+    }
+    .panel-head-note { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
+    .metrics-row { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .metric {
+      padding: 14px 16px;
+      border-right: 0.5px solid var(--page-bg);
+    }
+    .metric:last-child { border-right: none; }
+    .metric-val { font-size: 28px; font-weight: 600; line-height: 1; }
+    .metric-label { font-size: 10px; color: var(--gray-500); margin-top: 5px; line-height: 1.3; display: flex; align-items: center; gap: 4px; }
+    .metric-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ─── GROUP HEADERS ──────────────────────────────────────── */
+    .group-header { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; }
+    .group-pill {
+      font-size: 10px; font-weight: 500; letter-spacing: 2px;
+      text-transform: uppercase; padding: 4px 13px; border-radius: 20px;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .pill-op { background: var(--blue-light); color: var(--blue-dark); }
+    .pill-master { background: #e6f0e6; color: #1a3d1a; }
+    .group-line { flex: 1; height: 1px; background: var(--gray-300); }
+
+    /* ─── SECCIONES ──────────────────────────────────────────── */
+    .sections-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+    .sec {
+      background: #fff;
+      border: 0.5px solid var(--gray-300);
+      border-radius: 10px;
+      overflow: hidden;
+      border-left-width: 3px;
+      border-left-style: solid;
+    }
+    .sec-head {
+      padding: 9px 16px;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 0.5px solid var(--gray-100);
+    }
+    .sec-name { font-size: 15px; font-weight: 500; color: var(--gray-900); }
+    .sec-body { padding: 12px 16px 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ─── CHIPS ──────────────────────────────────────────────── */
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 6px; padding: 7px 13px;
+      font-size: 13px; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 400; text-decoration: none; cursor: pointer;
+      transition: filter 0.15s, transform 0.1s;
+      border: 0.5px solid transparent;
+    }
+    .chip:hover { filter: brightness(0.93); transform: translateY(-1px); }
+    .chip:active { transform: translateY(0); }
+    .chip i { font-size: 15px; }
+
+    .chip-art {
+      background: var(--gray-100);
+      border-color: var(--gray-300);
+      color: var(--gray-900);
+    }
+    /* chips de sheet — color derivado de cada sección, inyectado inline */
+    .chip-sheet {
+      font-weight: 500;
+      background: #E8F5E9;
+      border-color: #A5D6A7;
+      color: #1A7340;
+    }
+    .chip-sheet:hover { filter: brightness(0.93); }
+
+    /* ─── BADGE DIRECCIÓN ────────────────────────────────────── */
+    .badge-dir {
+      margin-left: auto; font-size: 9px; letter-spacing: 0.5px;
+      padding: 2px 8px; border-radius: 4px;
+      background: var(--blue-light); color: var(--blue-mid);
+      display: flex; align-items: center; gap: 3px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .footer {
+      margin-top: 40px; text-align: center;
+      font-size: 11px; color: var(--gray-300); letter-spacing: 0.5px;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .metrics-row { grid-template-columns: repeat(3, 1fr); }
+      .metric:nth-child(3) { border-right: none; }
+      .metric:nth-child(4), .metric:nth-child(5) { border-top: 0.5px solid var(--page-bg); }
+      .topbar { padding: 0 16px; }
+      .page { padding: 16px 12px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     ▶ BLOQUE DE CONFIGURACIÓN DE LINKS
+     Cambia aquí cualquier URL — no toques nada más.
+     Usa "#" como placeholder hasta tener el link real.
+════════════════════════════════════════════════════════════ -->
+<script>
+const LINKS = {
+  /* — Panel General — */
+  panel_general:           "#",
+
+  /* — Tickets & Órdenes de Trabajo — */
+  tickets_consulta:        "#",
+  tickets_nuevo:           "#",
+  tickets_orden_prod:      "#",
+  tickets_envios:          "#",
+  tickets_sheet:           "#",
+
+  /* — Compras — */
+  compras_consulta_oc:     "#",
+  compras_nueva_oc:        "#",
+  compras_calculadora:     "#",
+  compras_recepcion:       "#",
+  compras_sheet:           "#",
+
+  /* — Productos (SKUs) — */
+  productos_consulta:      "#",
+  productos_alta:          "#",
+  productos_sheet:         "#",
+
+  /* — Diseño — */
+  diseno_grabados:         "#",
+  diseno_control_master:   "#",
+
+  /* — Atención al Cliente — */
+  ac_cotizador:            "#",
+  ac_atencion:             "#",
+  ac_facturas:             "#",
+  ac_cobranza:             "#",
+  ac_sheet:                "#",
+
+  /* — Clientes — */
+  clientes_consulta:       "#",
+  clientes_alta:           "#",
+  clientes_sheet:          "#",
+
+  /* — Proveedores y Materiales — */
+  prov_consulta:           "#",
+  prov_alta:               "#",
+  prov_sheet:              "#",
+
+  /* — Herramentales — */
+  herr_buscador:           "#",
+  herr_alta:               "#",
+  herr_sheet:              "#",
+};
+</script>
+<!-- ══════════════════════════════════════════════════════════ -->
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <img class="logo-img" alt="ETIMSA"
+    src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDA1LjI4IDkyLjM0Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMGY0Yzc1OwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aC0yKTsKICAgICAgfQoKICAgICAgLmNscy0zIHsKICAgICAgICBmaWxsOiAjZmZmZmZmOwogICAgICB9CgogICAgICAuY2xzLTQgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aC0xKTsKICAgICAgfQoKICAgICAgLmNscy01IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgpOwogICAgICB9CgogICAgICAuY2xzLTYgewogICAgICAgIGZpbGw6IG5vbmU7CiAgICAgIH0KCiAgICAgIC5jbHMtNyB7CiAgICAgICAgZmlsbDogIzI5YWJlMjsKICAgICAgfQogICAgPC9zdHlsZT4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTYiIHg9IjAiIHk9IjExLjE3IiB3aWR0aD0iNzkuNjQiIGhlaWdodD0iODEuMTciLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTEiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTYiIHg9IjE0LjY0IiB5PSIyMy4xNyIgd2lkdGg9IjkxLjI0IiBoZWlnaHQ9IjUwIi8+CiAgICA8L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwcGF0aC0yIj4KICAgICAgPHJlY3QgY2xhcz0iY2xzLTYiIHg9IjEzLjY0IiB3aWR0aD0iODIiIGhlaWdodD0iNzEuMTciLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxnIGNsYXNzPSJjbHMtNSI+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im0xNy4wOCw3NC40N2MuMTEtLjI1LjM1LS4yOC41Ni0uMzUsNC4yNS0xLjQzLDguNDQtMy4wNCwxMi42Ny00LjU2LDUuODUtMi4xMSwxMS43LTQuMjMsMTcuNTUtNi4zNi4zNy0uMTQuNzUtLjIxLDEuMTQtLjIxLDUuMDctLjA5LDEwLjE0LS4xOCwxNS4yMi0uMjhsMTIuNjEtLjI1Yy43LDAsMS40MSwwLDIuMS0uMDcuNTMtLjA0LjU4LjE3LjQzLjYyLS44OSwzLjA1LTIuMTIsNS45OC0zLjY5LDguNzUtMy4wOCw1LjQ3LTcuMzksMTAuMTQtMTIuNTksMTMuNjQtNC43NiwzLjI2LTEwLjE4LDUuNDQtMTUuODcsNi4zOS0xNy4wMywyLjg1LTMzLjk5LTUuMzktNDIuMjgtMjAuNTMtNi4wMy0xMS4wNi02LjU2LTI0LjMtMS40My0zNS44MSwzLjA5LTYuOTQsOC4wNy0xMi44NiwxNC4zOC0xNy4wOSw0LjQ0LTMuMDMsOS40NS01LjEyLDE0LjczLTYuMTUsNC45Ny0uOTksMTAuMDktMS4wMywxNS4wNy0uMTEsMi4yNy40Miw0LjUsMS4wMiw2LjY4LDEuOC44LjI4LjguMzIuMTcuOTEtMS4zNywxLjI5LTIuNzUsMi41OS00LjEyLDMuOTItLjIuMjMtLjUzLjMxLS44Mi4yMS0xMi4xNi0zLjM3LTI1LjE4LjI0LTMzLjg4LDkuMzgtNC40NSw0LjU2LTcuNDgsMTAuMzItOC43MywxNi41Ny0xLjk5LDkuOTgsMCwxOS4xOCw2LjA1LDI3LjM5LDQuOTQsNi42OCwxMS41MywxMC45NywxOS42MSwxMi45Miw0LjMyLDEuMDUsOC44MSwxLjIxLDEzLjE5LjQ4LDcuMjctMS4xNCwxMy45Ny00LjYzLDE5LjA2LTkuOTQuNTktLjYuNTgtLjY5LS4yNS0uOS0zLjQ1LS45LTYuODUtMS43Ny0xMC4yOC0yLjY2LTIuMDctLjUzLTQuMTUtMS4wNS02LjIxLTEuNjEtLjgyLS4yMy0xLjYsMC0yLjM5LjEtMy4zNy40My02LjczLjg2LTEwLjEsMS4zMy0zLjY1LjUtNy4zLDEuMDEtMTAuOTUsMS41MS0yLjQ5LjM0LTQuOTcuNjgtNy40NiwxLS4wNiwwLS4xMiwwLS4xOC0uMDNaIi8+CiAgPC9nPgogIDxnIGNsYXNzPSJjbHMtNCI+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTciIGQ9Im0xNS40OCw3Mi4yNGMuNi0uNjQsMS4yLTEuMjksMS44MS0xLjkybDE1LjUtMTYuMjJjMi42OC0yLjgsNS4zNi01LjYsOC4wMy04LjQxLjI4LS4zLjY0LS41MiwxLjAzLS42NWwzMS44Mi0xMC42NmM3LjQtMi40OCwxNC44LTQuOTYsMjIuMi03LjQzbDkuMzgtMy4xNWMuMTktLjA2LjM4LS4xMi42Mi0uMi4wNS4yNy0uMTIuNDMtLjIyLjU3LTYuMDUsOS4zNi0xMi4wOSwxOC43My0xOC4xNCwyOC4xLS4yNS40Ni0uNzIuNzctMS4yNS44MS02Ljc4Ljg2LTEzLjU2LDEuNzYtMjAuMzQsMi42NC01LjkxLjc3LTExLjgxLDEuNTEtMTcuNzIsMi4yOC0uOTcuMTMtMS44LjY5LTIuNjgsMS4wNy05LjIxLDQuMDYtMTguNDIsOC4xMy0yNy42MywxMi4yMmwtMi4zMywxLjA0LS4wNy0uMTJaIi8+CiAgPC9nPgogIDxnIGNsYXNzPSJjbHMtMiI+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im0xMy45Niw3MC41OWMuNzUtMS40OCwxLjUtMi45NywyLjI1LTQuNDcsMS44LTMuNTYsMy42MS03LjEyLDUuNDEtMTAuNjgsMi41Ny01LjA3LDUuMTQtMTAuMTQsNy43MS0xNS4yMS42NS0xLjI5LDEuMzMtMi41OCwxLjk1LTMuODcuMTgtLjM5LjQ5LS43MS44Ni0uOTIsMy4xMi0xLjc1LDYuMjUtMy41MSw5LjM2LTUuMjhsMTAuNTgtNi4wM2MzLjg5LTIuMjEsNy43Ny00LjQxLDExLjY2LTYuNiwzLjgyLTIuMTYsNy42My00LjMzLDExLjQ0LTYuNWwxMi4yNy02LjkxYzIuMy0xLjMsNC41OS0yLjU5LDYuODktMy44OC4xOC0uMTQuMzktLjIzLjYyLS4yNC0uNDMuNjYtLjg2LDEuMjktMS4yOSwxLjktNC44Myw2Ljg5LTkuNjYsMTMuNzctMTQuNDksMjAuNjMtLjY0LjkxLTEuMjksMS44Mi0xLjkxLDIuNzQtLjE4LjI4LS40NS40OS0uNzUuNjFsLTE4LjcxLDcuNTktMTcuMzUsNy4wMmMtMS4xNC40Ny0yLjI5Ljk0LTMuNDUsMS40LS4zOC4xNS0uNzEuNDEtLjk2Ljc0LTMuNSw0LjQ4LTcuMDEsOC45NS0xMC41MywxMy40MS0zLjExLDMuOTctNi4yMiw3Ljk0LTkuMzMsMTEuOTJsLTIuMTIsMi42OC0uMTEtLjA1WiIvPgogIDwvZz4KICA8cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Im0zNzMuNywzNy4yOGwtNS4yOCwxNS42NGgxNS42N2wtNS4yNy0xNS43MWMtLjM0LTEtLjc0LTIuMTgtMS4yLTMuNTMtLjQ2LTEuMzYtLjkxLTIuODItMS4zNi00LjQtLjQzLDEuNi0uODYsMy4wOC0xLjMxLDQuNDQtLjQ1LDEuMzctLjg2LDIuNTUtMS4yNSwzLjU1Wm05LjM3LTE5LjgybDIyLjIyLDU3LjQxaC0xMC4zMmMtMS4xNSwwLTIuMS0uMjctMi44NC0uODEtLjc1LS41NC0xLjI4LTEuMjMtMS41Ny0yLjA2bC0zLjM5LTEwLjAxaC0yMS44MWwtMy4zOSwxMC4wMWMtLjI3Ljc0LS43OSwxLjQtMS41NSwxLjk5LS43NS41OS0xLjY4Ljg4LTIuNzkuODhoLTEwLjM5bDIyLjIyLTU3LjQxaDEzLjYyWm0tMzguNjEsNS40N2wtMy4zLDYuMTljLS40LjY0LS44MiwxLjEtMS4yNSwxLjQxLS40Mi4zMi0uOTguNDgtMS42Ni40OC0uNjEsMC0xLjI3LS4xOS0xLjk2LS41Ny0uNy0uMzktMS40OC0uODItMi4zNi0xLjI5LS44OC0uNDctMS44OS0uODktMy4wMi0xLjI3LTEuMTMtLjM5LTIuNDItLjU4LTMuODYtLjU4LTIuNSwwLTQuMzUuNTMtNS41NiwxLjYtMS4yMiwxLjA2LTEuODQsMi40OS0xLjg0LDQuMywwLDEuMTUuMzYsMi4xMSwxLjA5LDIuODguNzQuNzYsMS43MSwxLjQyLDIuODksMS45OCwxLjIuNTUsMi41NywxLjA2LDQuMTEsMS41MiwxLjUzLjQ2LDMuMDkuOTcsNC42OSwxLjU0LDEuNjEuNTcsMy4xOCwxLjIzLDQuNzEsMiwxLjU0Ljc1LDIuOSwxLjcyLDQuMDksMi45MSwxLjIsMS4xOCwyLjE2LDIuNjEsMi44OSw0LjMuNzQsMS43LDEuMTEsMy43NCwxLjExLDYuMTIsMCwyLjY2LS40Niw1LjE0LTEuMzgsNy40NS0uOTIsMi4zMi0yLjI1LDQuMzQtNC4wMSw2LjA1LTEuNzQsMS43Mi0zLjg5LDMuMDctNi40Niw0LjA2LTIuNTcuOTktNS40NywxLjQ5LTguNzIsMS40OS0xLjc5LDAtMy42MS0uMTktNS40Ny0uNTctMS44NS0uMzYtMy42NC0uODgtNS4zNy0xLjU1LTEuNzQtLjY3LTMuMzctMS40Ni00Ljg5LTIuMzgtMS41My0uOTItMi44Ni0xLjk0LTMuOTktMy4wN2wzLjkzLTYuMjNjLjMtLjQ3LjcxLS44NSwxLjI0LTEuMTMuNTItLjMsMS4wOC0uNDQsMS42OS0uNDQuNzksMCwxLjU4LjI1LDIuMzguNzQuOC41MSwxLjcxLDEuMDYsMi43MiwxLjY2LDEuMDEuNjEsMi4xNywxLjE2LDMuNDgsMS42NiwxLjMyLjQ5LDIuODcuNzQsNC42Ni43NCwyLjQxLDAsNC4yOS0uNTMsNS42My0xLjU5LDEuMzQtMS4wNiwyLjAxLTIuNzUsMi4wMS01LjA3LDAtMS4zNC0uMzctMi40My0xLjExLTMuMjYtLjczLS44NS0xLjctMS41NS0yLjg5LTIuMS0xLjE5LS41NC0yLjU1LTEuMDItNC4wOC0xLjQ1LTEuNTItLjQzLTMuMDctLjg5LTQuNjgtMS4zOS0xLjYxLS41Mi0zLjE4LTEuMTUtNC42OS0xLjkxLTEuNTMtLjc0LTIuODktMS43Mi00LjA4LTIuOTUtMS4yLTEuMjItMi4xNi0yLjc1LTIuODktNC41Ny0uNzQtMS44Mi0xLjExLTQuMDctMS4xMS02Ljc2LDAtMi4xNS40My00LjI1LDEuMy02LjMuODctMi4wNSwyLjE0LTMuODcsMy44MS01LjQ3LDEuNjgtMS42MSwzLjc1LTIuOSw2LjE5LTMuODUsMi40NS0uOTYsNS4yNS0xLjQ1LDguNC0xLjQ1LDEuNzUsMCwzLjQ2LjE0LDUuMTMuNDMsMS42Ny4yNywzLjI1LjY4LDQuNzUsMS4yMiwxLjQ5LjU0LDIuODksMS4xOCw0LjIsMS45MiwxLjI5Ljc1LDIuNDUsMS42LDMuNDgsMi41NFptLTc5Ljk0LDI1LjY5Yy41MywxLDEuMDQsMi4wNCwxLjUyLDMuMS41LDEuMDguOTYsMi4xOSwxLjQxLDMuMzIuNDUtMS4xNi45Mi0yLjI4LDEuNDEtMy4zNy41LTEuMDksMS4wMS0yLjE1LDEuNTQtMy4xOGwxNC43My0yOWMuMjYtLjQ5LjUzLS44OC44MS0xLjE2LjI3LS4yNy41OC0uNDcuOTItLjYuMzQtLjEzLjczLS4yMSwxLjE2LS4yNS40NC0uMDIuOTQtLjA0LDEuNTItLjA0aDEwLjE2djU3LjQxaC0xMS43M3YtMzMuMDJjMC0xLjYuMDctMy4zMy4yMy01LjJsLTE1LjIxLDI5LjUyYy0uNDcuOTItMS4xMSwxLjYxLTEuOTEsMi4wOC0uOC40Ny0xLjcxLjcxLTIuNzMuNzFoLTEuODJjLTEuMDIsMC0xLjk0LS4yNC0yLjczLS43MS0uOC0uNDctMS40NC0xLjE2LTEuOTEtMi4wOGwtMTUuMjktMjkuNTZjLjExLjkyLjE4LDEuODMuMjMsMi43My4wNS45MS4wNywxLjc0LjA3LDIuNXYzMy4wMmgtMTEuNzNWMTcuNDZoMTAuMTZjLjU4LDAsMS4wOC4wMSwxLjUyLjA0LjQzLjA0LjgyLjEyLDEuMTYuMjVzLjY1LjMzLjkyLjZjLjI4LjI4LjU1LjY3LjgxLDEuMTZsMTQuNzcsMjkuMTJabS0zOS45OS0zMS4xNnY1Ny40MWgtMTMuMzlWMTcuNDZoMTMuMzlabS02NS43MiwwaDQ1LjY0djEwLjU2aC0xNi4xNnY0Ni44NWgtMTMuMzFWMjguMDJoLTE2LjE2di0xMC41NlptLTQwLjU3LDBoMzYuOTV2MTAuMjVoLTIzLjU2djEzLjM5aDE4LjAzdjkuODVoLTE4LjAzdjEzLjY4aDIzLjU2djEwLjIzaC0zNi45NVYxNy40NloiLz4KPC9zdmc+">
+  <div class="topbar-right">
+    <span class="topbar-label">Portal Interno</span>
+    <div class="avatar" title="Adrián Sánchez">AS</div>
+  </div>
+</nav>
+
+<main class="page">
+
+  <!-- ── PANEL GENERAL ─────────────────────────────────────── -->
+  <div class="panel-card">
+    <div class="panel-head">
+      <div class="panel-head-title">
+        <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
+        Panel General
+      </div>
+      <a id="link-panel" href="#" target="_blank" rel="noopener"
+         style="font-size:10px;color:rgba(255,255,255,0.5);text-decoration:none;display:flex;align-items:center;gap:4px;">
+        Abrir artefacto <i class="ti ti-external-link" style="font-size:11px"></i>
+      </a>
+    </div>
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="metric-val" style="color:var(--c-tickets);">—</div>
+        <div class="metric-label"><span class="metric-dot" style="background:var(--c-tickets);"></span>Tickets abiertos</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" style="color:var(--c-compras);">—</div>
+        <div class="metric-label"><span class="metric-dot" style="background:var(--c-compras);"></span>OC pendientes</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" style="color:var(--c-clientes-op);">—</div>
+        <div class="metric-label"><span class="metric-dot" style="background:var(--c-clientes-op);"></span>Cotizaciones mes</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" style="color:var(--c-diseno);">—</div>
+        <div class="metric-label"><span class="metric-dot" style="background:var(--c-diseno);"></span>Grabados activos</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" style="color:var(--c-equipo);">—</div>
+        <div class="metric-label"><span class="metric-dot" style="background:var(--c-equipo);"></span>Cobranzas pendientes</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OPERATIVAS ═══════════════════════════════════════════ -->
+  <div class="group-header">
+    <span class="group-pill pill-op">
+      <i class="ti ti-settings-2" style="font-size:11px" aria-hidden="true"></i>
+      Operativas
+    </span>
+    <div class="group-line"></div>
+  </div>
+
+  <div class="sections-stack">
+
+    <!-- Tickets & Órdenes de Trabajo -->
+    <div class="sec" style="border-left-color:var(--c-tickets);">
+      <div class="sec-head">
+        <span class="sec-name">Tickets &amp; Órdenes de Trabajo</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-tickets-consulta"   class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-search"></i> Consulta Tickets</a>
+        <a id="link-tickets-nuevo"      class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-plus"></i> Crear Nuevo Ticket</a>
+        <a id="link-tickets-orden"      class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-clipboard-list"></i> Orden de Producción</a>
+        <a id="link-tickets-envios"     class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-truck"></i> Envíos y Salidas</a>
+        <a id="link-tickets-sheet"      class="chip chip-sheet" href="#" target="_blank" rel="noopener"
+          >
+          <i class="ti ti-table"></i> Sheet · Tickets
+        </a>
+      </div>
+    </div>
+
+    <!-- Compras -->
+    <div class="sec" style="border-left-color:var(--c-compras);">
+      <div class="sec-head">
+        <span class="sec-name">Compras</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-compras-consulta"   class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-search"></i> Consulta O.C.</a>
+        <a id="link-compras-nueva"      class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-plus"></i> Crear Nueva O.C.</a>
+        <a id="link-compras-calc"       class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-calculator"></i> Calculadora de Material</a>
+        <a id="link-compras-recepcion"  class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-package"></i> Recepción de Material</a>
+        <a id="link-compras-sheet"      class="chip chip-sheet" href="#" target="_blank" rel="noopener"
+          >
+          <i class="ti ti-table"></i> Sheet · Compras
+        </a>
+      </div>
+    </div>
+
+    <!-- Productos -->
+    <div class="sec" style="border-left-color:var(--c-productos);">
+      <div class="sec-head">
+        <span class="sec-name">Productos (SKUs)</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-productos-consulta" class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-search"></i> Consulta SKU</a>
+        <a id="link-productos-alta"     class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-plus"></i> Alta Nuevo Producto</a>
+        <a id="link-productos-sheet"    class="chip chip-sheet" href="#" target="_blank" rel="noopener"
+          >
+          <i class="ti ti-table"></i> Sheet · Productos
+        </a>
+      </div>
+    </div>
+
+    <!-- Diseño -->
+    <div class="sec" style="border-left-color:var(--c-diseno);">
+      <div class="sec-head">
+        <span class="sec-name">Diseño</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-diseno-grabados"    class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-photo"></i> Nueva Orden de Grabados</a>
+        <a id="link-diseno-master"      class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-file-description"></i> Hoja de Control Master</a>
+      </div>
+    </div>
+
+    <!-- Atención al Cliente -->
+    <div class="sec" style="border-left-color:var(--c-clientes-op);">
+      <div class="sec-head">
+        <span class="sec-name">Atención al Cliente</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-ac-cotizador"       class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-calculator"></i> Cotizador</a>
+        <a id="link-ac-atencion"        class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-message"></i> Atención al Cliente</a>
+        <a id="link-ac-facturas"        class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-file-invoice"></i> Info. Facturas</a>
+        <a id="link-ac-cobranza"        class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-cash"></i> Cobranza</a>
+        <a id="link-ac-sheet"           class="chip chip-sheet" href="#" target="_blank" rel="noopener"
+          >
+          <i class="ti ti-table"></i> Sheet · Cotizaciones
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /sections-stack operativas -->
+
+  <div style="height:20px;"></div>
+
+  <!-- ══ MAESTRAS ═════════════════════════════════════════════ -->
+  <div class="group-header">
+    <span class="group-pill pill-master">
+      <i class="ti ti-database" style="font-size:11px" aria-hidden="true"></i>
+      Maestras
+    </span>
+    <div class="group-line"></div>
+  </div>
+
+  <div class="sections-stack">
+
+    <!-- Clientes -->
+    <div class="sec" style="border-left-color:var(--c-clientes);">
+      <div class="sec-head">
+        <span class="sec-name">Clientes</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-clientes-consulta"  class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-search"></i> Consulta Clientes</a>
+        <a id="link-clientes-alta"      class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-user-plus"></i> Alta de Cliente</a>
+        <a id="link-clientes-sheet"     class="chip chip-sheet" href="#" target="_blank" rel="noopener"
+          >
+          <i class="ti ti-table"></i> Sheet · Clientes
+        </a>
+      </div>
+    </div>
+
+    <!-- Proveedores y Materiales -->
+    <div class="sec" style="border-left-color:var(--c-proveedores);">
+      <div class="sec-head">
+        <span class="sec-name">Proveedores y Materiales</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-prov-consulta"      class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-search"></i> Consulta Proveedores y Materiales</a>
+        <a id="link-prov-alta"          class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-plus"></i> Alta de Proveedores y Materiales</a>
+        <a id="link-prov-sheet"         class="chip chip-sheet" href="#" target="_blank" rel="noopener"
+          >
+          <i class="ti ti-table"></i> Sheet · Proveedores y Materiales
+        </a>
+      </div>
+    </div>
+
+    <!-- Herramentales -->
+    <div class="sec" style="border-left-color:var(--c-herramental);">
+      <div class="sec-head">
+        <span class="sec-name">Herramentales</span>
+      </div>
+      <div class="sec-body">
+        <a id="link-herr-buscador"      class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-search"></i> Buscador de Suajes</a>
+        <a id="link-herr-alta"          class="chip chip-art" href="#" target="_blank" rel="noopener"><i class="ti ti-plus"></i> Alta y Movimiento de Herramentales</a>
+        <a id="link-herr-sheet"         class="chip chip-sheet" href="#" target="_blank" rel="noopener"
+          >
+          <i class="ti ti-table"></i> Sheet · Herramentales
+        </a>
+      </div>
+    </div>
+  </div><!-- /sections-stack maestras -->
+
+  <div class="footer">ETIMSA · Portal Interno · etimsa.com.mx</div>
+
+</main>
+
+<!-- ══ SCRIPT: aplica los links del bloque de configuración ══ -->
+<script>
+(function() {
+  const map = {
+    "link-panel":             LINKS.panel_general,
+    "link-tickets-consulta":  LINKS.tickets_consulta,
+    "link-tickets-nuevo":     LINKS.tickets_nuevo,
+    "link-tickets-orden":     LINKS.tickets_orden_prod,
+    "link-tickets-envios":    LINKS.tickets_envios,
+    "link-tickets-sheet":     LINKS.tickets_sheet,
+    "link-compras-consulta":  LINKS.compras_consulta_oc,
+    "link-compras-nueva":     LINKS.compras_nueva_oc,
+    "link-compras-calc":      LINKS.compras_calculadora,
+    "link-compras-recepcion": LINKS.compras_recepcion,
+    "link-compras-sheet":     LINKS.compras_sheet,
+    "link-productos-consulta":LINKS.productos_consulta,
+    "link-productos-alta":    LINKS.productos_alta,
+    "link-productos-sheet":   LINKS.productos_sheet,
+    "link-diseno-grabados":   LINKS.diseno_grabados,
+    "link-diseno-master":     LINKS.diseno_control_master,
+    "link-ac-cotizador":      LINKS.ac_cotizador,
+    "link-ac-atencion":       LINKS.ac_atencion,
+    "link-ac-facturas":       LINKS.ac_facturas,
+    "link-ac-cobranza":       LINKS.ac_cobranza,
+    "link-ac-sheet":          LINKS.ac_sheet,
+    "link-clientes-consulta": LINKS.clientes_consulta,
+    "link-clientes-alta":     LINKS.clientes_alta,
+    "link-clientes-sheet":    LINKS.clientes_sheet,
+    "link-prov-consulta":     LINKS.prov_consulta,
+    "link-prov-alta":         LINKS.prov_alta,
+    "link-prov-sheet":        LINKS.prov_sheet,
+    "link-herr-buscador":     LINKS.herr_buscador,
+    "link-herr-alta":         LINKS.herr_alta,
+    "link-herr-sheet":        LINKS.herr_sheet,
+  };
+  Object.entries(map).forEach(([id, url]) => {
+    const el = document.getElementById(id);
+    if (el && url && url !== "#") el.href = url;
+  });
+})();
+</script>
+
+
+<script>
+  // Comunica la altura real del contenido a Google Sites / iframe padre
+  function notifyHeight() {
+    const h = document.documentElement.scrollHeight;
+    window.parent.postMessage({ type: 'setHeight', height: h }, '*');
+  }
+  // Al cargar y cada vez que cambie el tamaño
+  window.addEventListener('load', notifyHeight);
+  window.addEventListener('resize', notifyHeight);
+  // Observer por si el contenido cambia dinámicamente
+  new MutationObserver(notifyHeight).observe(document.body, {
+    childList: true, subtree: true, attributes: true
+  });
+</script>
+
+</body>
+</html>
